@@ -87,7 +87,7 @@
   <div class="app-container">
     <nav class="sidebar">
       <div class="sidebar-header">
-        <h1>IT inventory</h1>
+        <h1>Inventario IT</h1>
       </div>
       <ul class="nav-menu">
         <li class="nav-item"><a class="nav-link active" onclick="showTab('dashboard')"><span class="nav-icon">📊</span>Dashboard</a></li>
@@ -213,6 +213,7 @@
               <div class="actions">
                 <button class="btn btn-primary" onclick="mostrarStock()">Actualizar Stock</button>
                 <button class="btn btn-success" onclick="exportarStock()">Exportar CSV</button>
+                <button class="btn btn-danger" onclick="exportarStockPDF()">Exportar a PDF</button>
                 <button class="btn btn-warning" onclick="mostrarAlertas()">Solo Alertas</button>
               </div>
               <div id="loading" class="loading">Cargando inventario...</div>
@@ -295,7 +296,7 @@
                 <button class="btn btn-info" onclick="validarIntegridad()">Validar Integridad</button>
                 <button class="btn btn-success" onclick="inicializarSistema()">Inicializar Sistema</button>
                 <button class="btn btn-warning" onclick="limpiarTodosFormularios()">Limpiar Todo</button>
-                <!---<button class="btn btn-danger" onclick="confirmarReset()">Reset Sistema</button>-->
+                <button class="btn btn-danger" onclick="confirmarReset()">Reset Sistema</button>
               </div>
               <div id="configResults"></div>
             </div>
@@ -656,26 +657,43 @@
       container.innerHTML = html;
     }
 
-    // --- NUEVA FUNCIÓN PARA EXPORTAR A PDF ---
+    // --- FUNCIÓN PARA EXPORTAR HISTORIAL A PDF ---
     function exportarPDF() {
       const elemento = document.getElementById('historialTable');
       
-      // Verificamos si hay una tabla renderizada para exportar
       if (!elemento.querySelector('table')) {
           showMessage('historialTable', 'Primero genera el reporte para poder exportarlo a PDF', 'warning');
           return;
       }
 
-      // Opciones para la foto y creación del PDF
       const opt = {
         margin:       0.5,
-        filename:     'Reporte_Inventario_IT',
+        filename:     'Reporte_Movimientos.pdf',
         image:        { type: 'jpeg', quality: 0.98 },
         html2canvas:  { scale: 2 },
         jsPDF:        { unit: 'in', format: 'letter', orientation: 'landscape' }
       };
 
-      // Mandamos llamar a la librería
+      html2pdf().set(opt).from(elemento).save();
+    }
+    
+    // --- NUEVA FUNCIÓN PARA EXPORTAR INVENTARIO (STOCK) A PDF ---
+    function exportarStockPDF() {
+      const elemento = document.getElementById('stockTable');
+      
+      if (!elemento.querySelector('table')) {
+          showMessage('stockTable', 'Primero actualiza el stock para poder exportarlo a PDF', 'warning');
+          return;
+      }
+
+      const opt = {
+        margin:       0.5,
+        filename:     'Inventario_Actual.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'in', format: 'letter', orientation: 'landscape' }
+      };
+
       html2pdf().set(opt).from(elemento).save();
     }
 
