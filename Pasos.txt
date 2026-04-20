@@ -1,0 +1,9 @@
+1. Tener instalado Python.
+2. instalar flask
+	pip install flask
+3. Crear la estructura de la carpeta
+	InventarioIT
+	- app.py
+	- templates
+	---index.html
+4. ejecutar en el terminal Python app.py
